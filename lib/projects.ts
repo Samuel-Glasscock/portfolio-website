@@ -6,7 +6,6 @@ export type Project = {
     id: string;
     title: string;
     summary: string;
-    image?: string;
     timeSpan?: string;
     tech?: TechName[];
     featured: boolean;
@@ -22,7 +21,6 @@ export const projects: Project[] = [
         title: "UVA Honor Code Reporting App",
         summary: "A form-based flow for student to report UVA Honor code violations.",
         timeSpan: "February - May 2024",
-        image: "",
         tech: ["Django", "Bootstrap", "PostgreSQL", "Google Login", "AWS S3"],
         featured: true,
         repo: "https://github.com/Samuel-Glasscock/Hoos-Reporting-Honor",
@@ -33,7 +31,6 @@ export const projects: Project[] = [
         title: "Band Collaboration Tool",
         summary: "An all-around collaboration system for bands to come to one place to view gigs/practices, vote on songs, and download setlists to their provider of choice.",
         timeSpan: "July 2025 - Present",
-        image: "",
         tech: ["Django", "Bootstrap",],
         featured: true,
         repo: "https://github.com/Samuel-Glasscock/Bandstage",
@@ -44,7 +41,6 @@ export const projects: Project[] = [
         title: "Babylon Micro-Farms Chatbot",
         summary: "A custom customer service chatbot built to be integrated into Babylon Micro-Farm's website.",
         timeSpan: "January 2024",
-        image: "",
         tech: ["React", "OpenAI Assistants API",],
         featured: true,
         repo:"https://github.com/Samuel-Glasscock/babylon-microfarms-chatbot",
@@ -55,7 +51,6 @@ export const projects: Project[] = [
         title: "IoT Data Collection and Visualization",
         summary: "Capturing data through an edge to end data flow project. Capturing data via a BMP581 environmental data sensor into an Odroid-C2 and relaying that data over Modbus to a PLC and to an InfluxDB to be visualized via Grafana.",
         timeSpan: "July 2025",
-        image: "",
         tech: [],
         featured: false,
         repo: "",
@@ -66,7 +61,6 @@ export const projects: Project[] = [
         title: "Spotify Playlist Automation",
         summary: "Automating band setlist song choice voting using google sheets and spotipy.",
         timeSpan: "March 2024",
-        image: "",
         tech: ["Python",],
         featured: false,
         repo: "https://github.com/Samuel-Glasscock/Spotify-Playlist-Automation",
