@@ -2,6 +2,7 @@ import Image from "next/image";
 import Container from "@/app/components/container";
 import SectionHeading from "@/app/components/section-heading";
 import SkillsList from "@/app/components/skills-list";
+import TextLink from "@/app/components/text-link";
 import {
   education,
   coursework,
@@ -85,6 +86,11 @@ export default function AboutPage() {
             <h2 className="mb-3 border-t-[3px] border-foreground pt-3 text-2xl">Education</h2>
             <p className="font-bold">{education.school}</p>
             <p>{education.degree}</p>
+            <p className="mt-1.5">
+              <TextLink href={education.thesis.href} external>
+                {education.thesis.label}
+              </TextLink>
+            </p>
             <p className="mt-1.5 text-[0.9375rem] text-muted-foreground">
               {education.location}, {education.gradDate}
             </p>

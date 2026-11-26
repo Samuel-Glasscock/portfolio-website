@@ -1,3 +1,4 @@
+import { education } from "@/lib/profile";
 import type { TechName } from "@/lib/tech";
 
 export type ProjectStatus = "Deployed" | "Completed" | "In Progress" | "Archived";
@@ -9,13 +10,37 @@ export type Project = {
     timeSpan?: string;
     tech?: TechName[];
     featured: boolean;
-    /** Shown first, in a highlighted row. Intended for one project at a time. */
+    /** Shown first, in a highlighted band. Keep it to the one or two projects that matter most. */
     pinned?: boolean;
     repo?: string;
+    /** Link to a written paper or report about the project (e.g. a DOI). */
+    paper?: string;
     status: ProjectStatus;
 };
 
 export const projects: Project[] = [
+    {
+        id: "cs-capstone-system-design-simulator",
+        title: "System Design Simulator",
+        summary: "My CS Capstone: a turn-based web app for learning system design. Each decision triggers events, updates a live metrics panel and redraws the architecture diagram.",
+        timeSpan: "January - May 2026",
+        tech: ["TypeScript", "React", "Express", "MongoDB", "Docker", "GitHub Actions"],
+        featured: true,
+        pinned: true,
+        repo: "https://github.com/Samuel-Glasscock/system-design-simulator",
+        paper: education.thesis.href,
+        status: "Completed",
+    },
+    {
+        id: "sts-thesis-citydao-governance",
+        title: "Governance in DAOs: A Case Study of CityDAO",
+        summary: "My STS Thesis: an Actor-Network Theory case study of CityDAO, tracing governance power to multi-sig wallets, registered legal agents and DAO-specific legislation.",
+        timeSpan: "September 2025 - May 2026",
+        featured: true,
+        pinned: true,
+        paper: education.thesis.href,
+        status: "Completed",
+    },
     {
         id: "UVA-honor_reporting",
         title: "UVA Honor Code Reporting App",

@@ -5,6 +5,11 @@ export const education = {
     degree: "B.S. in Computer Science (School of Engineering), Minor in Business Commerce",
     gradDate: "May 2026",
     location: "Charlottesville, VA",
+    // Both papers are deposited as one record, so the projects page links the same DOI.
+    thesis: {
+        label: "CS Capstone and STS Thesis",
+        href: "https://doi.org/10.18130/3nz3-9f17",
+    },
 };
 
 export const coursework = {
