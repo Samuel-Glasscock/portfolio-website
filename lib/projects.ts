@@ -57,7 +57,7 @@ export const projects: Project[] = [
         summary: "An all-around collaboration system for bands to come to one place to view gigs/practices, vote on songs, and download setlists to their provider of choice.",
         timeSpan: "July 2025 - Present",
         tech: ["Django", "Bootstrap",],
-        featured: true,
+        featured: false,
         repo: "https://github.com/Samuel-Glasscock/Bandstage",
         status: "In Progress",
     },
