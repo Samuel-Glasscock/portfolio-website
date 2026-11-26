@@ -41,6 +41,12 @@ export type Experience = {
 
 export const experiences: Experience[] = [
     {
+        role: "Associate Software Engineer",
+        org: "CoStar Group (STR)",
+        timeframe: "July 2026 - Present",
+        about: "I develop and maintain backend services and APIs for STR within CoStar Group, supporting data-driven products used across the hospitality industry.",
+    },
+    {
         role: "Teaching Assistant - Software Engineering",
         org: "University of Virginia",
         timeframe: "August 2024 - Present",
@@ -49,7 +55,7 @@ export const experiences: Experience[] = [
     {
         role: "Digital Systems Intern",
         org: "CCAM - Commonwealth Center for Advanced Manufacturing",
-        timeframe: "May 2025 - August",
+        timeframe: "May 2025 - August 2025",
         about: "As a member of the Digital Systems team, I worked on projects at the intersection of software engineering, IoT, and advanced manufacturing, supporting process automation and Industry 5.0 initiatives. My work ranged from integrating IoT devices with backend infrastructure using Python, C#, .NET, Docker, InfluxDB, and Grafana, to developing new software modules that optimized workflows for data collection, visualization, and monitoring. I also collaborated with the Data Science team, gaining cross-functional exposure to how data engineering, analytics, and software development intersect in a R&D setting.",
     }
 ]
