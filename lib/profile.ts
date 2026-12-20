@@ -18,15 +18,21 @@ export const coursework = {
         "Data Structures & Algorithms",
         "Computer Systems & Organization",
         "Software Development Essentials",
+        "Internet Scale Applications",
         "Cloud Computing",
+        "Database Systems",
+        "Machine Learning",
         "Cybersecurity",
-        "Cryptocurrency"
+        "Cryptocurrency",
+        "Software Testing",
+        "Programming Languages"
     ],
     math: [
-        "Single & Multivariable Calculus",
+        "Discrete Mathematics",
         "Probability",
         "Statistics",
-        "Linear Algebra"
+        "Linear Algebra",
+        "Single & Multivariable Calculus"
     ],
     business: [
         "Accounting",
@@ -34,6 +40,7 @@ export const coursework = {
         "Personal Finance",
         "Marketing",
         "Digital Workplace Skills",
+        "Deals & Negotiations"
     ],
 };
 
