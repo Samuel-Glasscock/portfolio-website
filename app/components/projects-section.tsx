@@ -18,7 +18,7 @@ export default function ProjectsSection({
       <Container>
         {showHeader ? (
           <SectionHeading
-            title="Selected projects"
+            title="Selected Projects"
             action={<TextLink href="/projects">All projects</TextLink>}
           />
         ) : (
