@@ -70,8 +70,8 @@ export default function AboutPage() {
             with, and am always seeking paths to complement my current understanding in such a broad and captivating field.
           </p>
           <p>
-            Outside of work, I play guitar and bass, listen to a lot of music, and usually also have a side project going
-            on that addresses a real world need I am encountering.
+            Outside of work, I play guitar and bass, explore lots of music, and also usually have a side project going
+            on that addresses a real world need that I'm encountering.
           </p>
         </div>
 
