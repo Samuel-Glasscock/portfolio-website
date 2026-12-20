@@ -6,6 +6,7 @@ import {
     SiDjango,
     SiDocker,
     SiDotnet,
+    SiExpress,
     SiGit,
     SiGithub,
     SiGithubactions,
@@ -14,6 +15,7 @@ import {
     SiGrafana,
     SiInfluxdb,
     SiJavascript,
+    SiMongodb,
     SiNextdotjs,
     SiPostgresql,
     SiPython,
@@ -49,6 +51,7 @@ export const tech = {
     'Next.js': { Icon: SiNextdotjs, href: 'https://nextjs.org' },
     React: { Icon: SiReact, href: 'https://react.dev' },
     '.NET': { Icon: SiDotnet, href: 'https://dotnet.microsoft.com' },
+    Express: { Icon: SiExpress, href: 'https://expressjs.com' },
     Bootstrap: { Icon: SiBootstrap, href: 'https://getbootstrap.com' },
 
     Docker: { Icon: SiDocker, href: 'https://www.docker.com' },
@@ -61,6 +64,7 @@ export const tech = {
     'AWS S3': { Icon: TbBrandAws, href: 'https://aws.amazon.com/s3/' },
 
     PostgreSQL: { Icon: SiPostgresql, href: 'https://www.postgresql.org' },
+    MongoDB: { Icon: SiMongodb, href: 'https://www.mongodb.com' },
     InfluxDB: { Icon: SiInfluxdb, href: 'https://www.influxdata.com' },
     Grafana: { Icon: SiGrafana, href: 'https://grafana.com' },
 

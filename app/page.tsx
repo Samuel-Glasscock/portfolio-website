@@ -5,7 +5,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   description:
-    "Welcome to my personal site - highlights of recent projects, skills, and what I'm working on now.",
+    "Welcome to my personal site - highlights of recent projects, skills, and a bit about me.",
   alternates: { canonical: "/" },
   openGraph: {
     url: "/",

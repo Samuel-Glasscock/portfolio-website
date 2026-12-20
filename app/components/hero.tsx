@@ -13,10 +13,10 @@ export default function Hero() {
                             Samuel Glasscock
                         </h1>
                         <p className='mt-4.5 text-[1.375rem] leading-snug font-semibold'>
-                            Software engineer
+                            Software Engineer
                         </p>
                         <p className='mt-1 max-w-136 text-muted-foreground'>
-                            Web, fintech, automation. Driving efficiency and optimization.
+                            Backend services and APIs by day, side projects in finance, music, and automation the rest of the time.
                         </p>
                         <div className='mt-6 flex flex-wrap items-center gap-x-6 gap-y-3'>
                             <ButtonLink href='/projects'>View projects</ButtonLink>

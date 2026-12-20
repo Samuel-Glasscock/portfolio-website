@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     default: "Samuel Glasscock - Software Engineer",
     template: "%s | Samuel Glasscock",
   },
-  description: "Portfolio, projects, interests",
+  description: "Samuel Glasscock, a software engineer building backend services, web apps and automation.",
   keywords : [
     "Samuel Glasscock", 
     "software engineer",

@@ -1,6 +1,6 @@
 import type { Project } from '@/lib/projects';
 import { SiGithub } from 'react-icons/si';
-import { TbPinned } from 'react-icons/tb';
+import { TbFileText, TbPinned } from 'react-icons/tb';
 import TechBadge from '@/app/components/tech-badge';
 
 // Filled + round = a status label (not clickable). Compare TechBadge: outlined + square = link.
@@ -10,6 +10,10 @@ const statusStyles: Record<Project['status'], string> = {
     Completed: 'bg-muted text-foreground',
     Archived: 'bg-border text-foreground',
 };
+
+// Shared by the Source and Paper links so the two can't drift apart.
+const externalLinkClass =
+    'inline-flex items-center gap-1.5 font-stretch-[88%] text-sm font-bold underline decoration-primary decoration-2 underline-offset-4 transition-colors hover:text-primary';
 
 /**
  * One project as a row in the "track listing": title, summary and tech on the
@@ -29,6 +33,7 @@ export default function ProjectRow({
 }) {
     const pinned = project.pinned ?? false;
     const hasTech = !!project.tech?.length;
+    const hasLinks = !!(project.repo || project.paper);
     // The pinned band is bg-muted, the same fill as the "Completed" pill, so that pill switches to the page colour there.
     const statusClass =
         pinned && project.status === 'Completed' ? 'bg-background text-foreground' : statusStyles[project.status];
@@ -67,22 +72,28 @@ export default function ProjectRow({
                 <p className='mt-2 max-w-[60ch] sm:col-start-1'>{project.summary}</p>
             )}
 
-            {(hasTech || project.repo) && (
+            {(hasTech || hasLinks) && (
                 <div className='mt-2.5 flex flex-wrap items-center gap-1.5 sm:col-start-1'>
                     {project.tech?.map((t) => (
                         <TechBadge key={t} name={t} />
                     ))}
-                    {project.repo && (
-                        <a
-                            href={project.repo}
-                            target='_blank'
-                            rel='noopener noreferrer'
-                            className={`inline-flex items-center gap-1.5 font-stretch-[88%] text-sm font-bold underline decoration-primary decoration-2 underline-offset-4 transition-colors hover:text-primary ${hasTech ? 'ml-2' : ''}`}
-                        >
-                            <SiGithub aria-hidden='true' className='size-3.5' />
-                            Source
-                            <span className='sr-only'> for {project.title} (opens in a new tab)</span>
-                        </a>
+                    {hasLinks && (
+                        <span className={`inline-flex items-center gap-x-4 ${hasTech ? 'ml-2' : ''}`}>
+                            {project.repo && (
+                                <a href={project.repo} target='_blank' rel='noopener noreferrer' className={externalLinkClass}>
+                                    <SiGithub aria-hidden='true' className='size-3.5' />
+                                    Source
+                                    <span className='sr-only'> for {project.title} (opens in a new tab)</span>
+                                </a>
+                            )}
+                            {project.paper && (
+                                <a href={project.paper} target='_blank' rel='noopener noreferrer' className={externalLinkClass}>
+                                    <TbFileText aria-hidden='true' className='size-4' />
+                                    Paper
+                                    <span className='sr-only'> for {project.title} (opens in a new tab)</span>
+                                </a>
+                            )}
+                        </span>
                     )}
                 </div>
             )}

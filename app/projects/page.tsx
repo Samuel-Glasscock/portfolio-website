@@ -5,13 +5,13 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Projects",
   description:
-    "A curated selection of software projects - full-stack apps, IoT/analytics work, and class builds.",
+    "Software projects including a system design simulator (CS Capstone), an STS Thesis on DAO governance, and web, IoT and automation work.",
   alternates: { canonical: "/projects" },
   openGraph: {
     url: "/projects",
     title: "Projects | Samuel Glasscock",
     description:
-      "Case studies with stack, code, and site showcases where available.",
+      "Projects with their stack, source code and papers.",
   },
 };
 

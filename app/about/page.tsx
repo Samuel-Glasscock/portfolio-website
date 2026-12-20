@@ -2,17 +2,14 @@ import Image from "next/image";
 import Container from "@/app/components/container";
 import SectionHeading from "@/app/components/section-heading";
 import SkillsList from "@/app/components/skills-list";
-import {
-  education,
-  coursework,
-  experiences,
-} from "@/lib/profile";
+import TextLink from "@/app/components/text-link";
+import { education, coursework, experiences } from "@/lib/profile";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "About",
   description:
-    "I'm Samuel, a UVA CS student & software engineer focused on web platforms, financial dashboards, and data-driven tooling.",
+    "Software engineer at CoStar Group and 2026 UVA Computer Science graduate, interested in backend systems, fintech and automation.",
   alternates: { canonical: "/about" },
   openGraph: {
     url: "/about",
@@ -45,30 +42,47 @@ export default function AboutPage() {
       <div className="grid items-start gap-x-10 gap-y-8 pb-14 md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-x-16">
         <div className="space-y-[1.1rem] [&>p]:max-w-[62ch]">
           <p>
-            I&apos;ve always been passionate about applying my software development skills to real world causes,
-            specifically to address practical business needs. This interest led me to pursue a Commerce Business
-            Minor alongside my Computer Science degree, which piqued my interest for finance and the ways technology
-            can make financial systems more efficient and accessible.
+            By day, I&apos;m an Associate Software Engineer at CoStar Group in
+            Nashville, building and maintaining backend services and APIs for
+            STR, CoStar&apos;s hospitality data business. Backend work has
+            always been where I feel most at home, and I find fulfillment in
+            working on systems that others rely on.
           </p>
           <p>
-            At the University of Virginia, I&apos;ve had the opportunity to deepen this intersection through coursework in
-            software engineering, algorithms, and finance, while also gaining hands-on experience through internships and
-            independent projects. Whether it was building web apps, exploring cutting edge fintech technologies, or
-            collaborating on class projects, I&apos;ve found that I thrive in environments where technical challenges meet
-            strategic impact.
+            I studied Computer Science at UVA, with a minor in Commerce that
+            turned a curiosity about finance into a lasting interest. Two
+            representative projects of my experiences are: my{" "}
+            <TextLink href={education.thesis.href} external>
+              CS Capstone
+            </TextLink>
+            , a turn-based simulator for learning system design, and my{" "}
+            <TextLink href={education.thesis.href} external>
+              STS Thesis
+            </TextLink>
+            , where I investigated governance powers in Decentralized Autonomous
+            Organizations (DAOs), using CityDAO as a case study.
           </p>
           <p>
-            Beyond technical skills, I place a strong emphasis on teamwork, communication, and mentorship. Serving as a
-            teaching assistant for our Software Engineering course here at UVA has allowed me to guide peers through complex
-            concepts, while reinforcing my own ability to break down problems and foster collaboration among teams. These
-            experiences have shaped my approach to problem solving: detail-oriented, iterative, and always open to learning
-            from others.
+            For 2 years, I was a Teaching Assistant for UVA&apos;s Software
+            Engineering course (CS3240), where I guided student teams through
+            their semester-long projects and assisted in general student
+            understanding. Leading multiple teams (10-15 students) each semester
+            showed me what it takes to guide a technical team toward its
+            deliverables over a whole semester, and has made me a better
+            teammate and leader in the process.
           </p>
           <p>
-            Looking ahead, I am eager to apply my skills in software development and financial technologies to solve meaningful
-            problems that create measurable impact. I&apos;m particularly drawn to opportunities that combine innovative technology,
-            data-driven insights, and cross functiontional collaboration. Outside of academics and work, I enjoy music, playing
-            guitar, and working on side projects that let me experiment with new ideas and technologies to continuously learn.
+            I&apos;m drawn to novel experiences and enjoy the challenge of
+            learning. I endeavor to continuously learn, and thus am usually deep
+            into the exploration of a new area of computer science that I am
+            relatively unfamiliar with, and am always seeking paths to
+            complement my current understanding in such a broad and captivating
+            field.
+          </p>
+          <p>
+            Outside of work, I play guitar and bass, explore lots of music, and
+            also usually have a side project going on that addresses a real
+            world need that I&apos;m encountering.
           </p>
         </div>
 
@@ -82,9 +96,16 @@ export default function AboutPage() {
             className="aspect-[4/5] h-auto w-full max-w-44 object-cover object-bottom md:max-w-60"
           />
           <section>
-            <h2 className="mb-3 border-t-[3px] border-foreground pt-3 text-2xl">Education</h2>
+            <h2 className="mb-3 border-t-[3px] border-foreground pt-3 text-2xl">
+              Education
+            </h2>
             <p className="font-bold">{education.school}</p>
             <p>{education.degree}</p>
+            <p className="mt-1.5">
+              <TextLink href={education.thesis.href} external>
+                {education.thesis.label}
+              </TextLink>
+            </p>
             <p className="mt-1.5 text-[0.9375rem] text-muted-foreground">
               {education.location}, {education.gradDate}
             </p>
@@ -98,7 +119,26 @@ export default function AboutPage() {
       </section>
 
       <section className="pb-14">
-        <SectionHeading title="Coursework" />
+        <SectionHeading title="Experience" />
+        <ul>
+          {experiences.map((exp) => (
+            <li key={exp.role + exp.org} className={ledgerRow}>
+              <p className={ledgerKey}>{exp.timeframe}</p>
+              <div>
+                <h3 className="text-[1.375rem] leading-[1.2]">{exp.role}</h3>
+                <p className="mt-0.5 font-semibold">{exp.org}</p>
+                {exp.about && (
+                  <p className="mt-2.5 max-w-[65ch]">{exp.about}</p>
+                )}
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* Last on the page on purpose: academic background for anyone who wants the deeper dive */}
+      <section className="pb-14">
+        <SectionHeading title="Selected Coursework" />
         <div>
           {courseGroups.map(([key, label]) => (
             <div key={key} className={ledgerRow}>
@@ -112,22 +152,6 @@ export default function AboutPage() {
             </div>
           ))}
         </div>
-      </section>
-
-      <section className="pb-14">
-        <SectionHeading title="Experience" />
-        <ul>
-          {experiences.map((exp) => (
-            <li key={exp.role + exp.org} className={ledgerRow}>
-              <p className={ledgerKey}>{exp.timeframe}</p>
-              <div>
-                <h3 className="text-[1.375rem] leading-[1.2]">{exp.role}</h3>
-                <p className="mt-0.5 font-semibold">{exp.org}</p>
-                {exp.about && <p className="mt-2.5 max-w-[65ch]">{exp.about}</p>}
-              </div>
-            </li>
-          ))}
-        </ul>
       </section>
     </Container>
   );
