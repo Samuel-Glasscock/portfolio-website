@@ -1,0 +1,28 @@
+# Dependabot version updates: opens PRs to keep dependencies current.
+# Security-fix PRs are separate: enable "Dependabot security updates" in
+# repo Settings -> Code security. Those ignore this schedule and cooldown.
+version: 2
+updates:
+  - package-ecosystem: npm # also handles pnpm-lock.yaml
+    directory: /
+    schedule:
+      interval: weekly
+    # Wait a week before proposing a brand-new release, so a compromised or
+    # broken publish has time to be caught and yanked upstream first.
+    cooldown:
+      default-days: 7
+    groups:
+      # One PR for all non-breaking bumps instead of one per package.
+      minor-and-patch:
+        update-types: [minor, patch]
+    open-pull-requests-limit: 5
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns: ["*"]
