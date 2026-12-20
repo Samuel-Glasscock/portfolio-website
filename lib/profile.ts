@@ -55,7 +55,7 @@ export const experiences: Experience[] = [
         role: "Teaching Assistant - Software Engineering",
         org: "University of Virginia",
         timeframe: "August 2024 - May 2026",
-        about: "As a Teaching Assistant for UVA's Software Engineering course (CS3240), I guided 2 teams (10 students total) through their semester-long projects, meeting with them weekly following a Scrum methodology to provide technical guidance and resolve roadblocks. In addition to my assigned teams, I held 3 hours of office hours per week, open to any student in the class, to help them troubleshoot their code and mentor them on best practices. I also evaluated student assignments and projects, delivering feedback to improve students' understanding of the software development process.",
+        about: "As a Teaching Assistant for UVA's Software Engineering course (CS3240), I guided multiple teams (10-15 students) through their semester-long projects, meeting with them weekly following a Scrum methodology to provide technical guidance and resolve roadblocks. In addition to my assigned teams, I held 3 hours of office hours per week, open to any student in the class, to help them troubleshoot their code and mentor them on best practices. I also evaluated student assignments and projects, delivering feedback to improve students' understanding of the software development process.",
     },
     {
         role: "Digital Systems Intern",

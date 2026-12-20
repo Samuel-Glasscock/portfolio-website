@@ -66,7 +66,7 @@ export default function AboutPage() {
           </p>
           <p>
             I&apos;m drawn to novel experiences and enjoy the challenge of learning. I endeavor to continuously learn, and
-            thus am usually deep into the exploration of an area of a new computer science that I am relatively unfamiliar
+            thus am usually deep into the exploration of a new area of computer science that I am relatively unfamiliar
             with, and am always seeking paths to complement my current understanding in such a broad and captivating field.
           </p>
           <p>
